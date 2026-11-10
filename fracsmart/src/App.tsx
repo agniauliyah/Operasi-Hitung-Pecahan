@@ -8,7 +8,7 @@ import './App.css'
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Operasi-Hitung-Pecahan">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/materi" element={<Materi />} />
