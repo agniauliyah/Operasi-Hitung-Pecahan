@@ -1,0 +1,379 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #faf8ff;
+  color: #35245f;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.navbar {
+  min-height: 75px;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  box-shadow: 0 3px 15px rgba(70, 48, 110, 0.05);
+}
+
+.navbar h2 {
+  color: #7956b5;
+  font-size: 1.7rem;
+  font-weight: 900;
+}
+
+.navbar a {
+  color: #604091;
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 20px;
+}
+
+.navbar a:hover {
+  color: #a184d3;
+}
+
+.navbar div {
+  display: flex;
+  align-items: center;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 75px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(135deg, #f0eaff, #faf8ff, #e9e0ff);
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.subtitle {
+  color: #9473c5;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin: 20px 0;
+  color: #35245f;
+}
+
+.hero-content > p:not(.subtitle) {
+  color: #777087;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: #7956b5;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 13px;
+  text-decoration: none;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #604091;
+}
+
+.fraction-illustration {
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 15px 40px rgba(70, 48, 110, 0.1);
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  color: #7956b5;
+  font-size: 2.3rem;
+  font-weight: 900;
+}
+
+.features {
+  padding: 70px 8%;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 2rem;
+  margin-bottom: 35px;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.feature-list article {
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(70, 48, 110, 0.06);
+}
+
+.feature-list h3 {
+  margin-bottom: 15px;
+}
+
+.feature-list p {
+  color: #777087;
+  line-height: 1.7;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #87769f;
+  background: white;
+}
+
+/* HALAMAN MATERI */
+
+.materi-page {
+  min-height: 100vh;
+  padding-bottom: 60px;
+  background: #faf8ff;
+}
+
+.materi-header {
+  text-align: center;
+  padding: 75px 20px 45px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.materi-header h1 {
+  color: #35245f;
+  font-size: 2.7rem;
+  margin: 15px 0;
+}
+
+.materi-header p:not(.subtitle) {
+  color: #777087;
+  line-height: 1.7;
+}
+
+.materi-grid {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.materi-card {
+  background: white;
+  padding: 30px;
+  border-radius: 22px;
+  border: 1px solid #eee8fa;
+  box-shadow: 0 8px 25px rgba(70, 48, 110, 0.06);
+  transition: 0.3s;
+}
+
+.materi-card:hover {
+  transform: translateY(-5px);
+}
+
+.materi-nomor {
+  color: #a18acb;
+  font-weight: 800;
+}
+
+.materi-simbol {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee7ff;
+  color: #7050a8;
+  border-radius: 18px;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.materi-card h2 {
+  color: #35245f;
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.materi-card p {
+  color: #777087;
+  line-height: 1.7;
+}
+
+.materi-action {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: #7956b5;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.materi-action:hover {
+  background: #604091;
+}
+
+/* DETAIL MATERI */
+
+.materi-detail-list {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+.materi-detail {
+  padding: 35px;
+  margin-bottom: 35px;
+  background: white;
+  border: 1px solid #eee8fa;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(70, 48, 110, 0.06);
+  scroll-margin-top: 25px;
+}
+
+.materi-detail h2 {
+  color: #35245f;
+  font-size: 1.8rem;
+  margin: 12px 0 25px;
+}
+
+.materi-box {
+  background: #faf8ff;
+  padding: 22px;
+  margin: 18px 0;
+  border-radius: 16px;
+  border-left: 4px solid #9674ce;
+}
+
+.materi-box h3 {
+  color: #604091;
+  margin-bottom: 12px;
+}
+
+.materi-box p,
+.materi-box li {
+  color: #6f687e;
+  line-height: 1.9;
+}
+
+.materi-box ol {
+  padding-left: 22px;
+}
+
+.materi-box li {
+  margin-bottom: 7px;
+}
+
+.contoh-rumus {
+  background: #eee7ff;
+  color: #604091;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.hasil-materi {
+  background: #e9f8ef;
+  color: #287447;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .navbar a {
+    margin-left: 10px;
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 7%;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .fraction-illustration {
+    padding: 25px;
+    font-size: 1.7rem;
+  }
+
+  .feature-list,
+  .materi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .materi-header h1 {
+    font-size: 2rem;
+  }
+
+  .materi-detail-list {
+    padding: 12px;
+    margin-top: 30px;
+  }
+
+  .materi-detail {
+    padding: 22px;
+  }
+
+  .materi-detail h2 {
+    font-size: 1.4rem;
+  }
+
+  .materi-box {
+    padding: 17px;
+  }
+
+  .contoh-rumus {
+    font-size: 1.25rem;
+  }
+}
