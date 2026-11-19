@@ -1,20 +1,27 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Nama from './pages/Nama'
 import Home from './pages/Home'
+import MenuBelajar from './pages/MenuBelajar'
 import Materi from './pages/Materi'
 import Contoh from './pages/Contoh'
 import Latihan from './pages/Latihan'
+import Footer from './Footer'
 import './App.css'
 
 function App() {
   return (
     <BrowserRouter basename="/Operasi-Hitung-Pecahan">
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Nama />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/menu-belajar" element={<MenuBelajar />} />
         <Route path="/materi" element={<Materi />} />
         <Route path="/contoh" element={<Contoh />} />
         <Route path="/latihan" element={<Latihan />} />
       </Routes>
+
+      <Footer />
     </BrowserRouter>
   )
 }

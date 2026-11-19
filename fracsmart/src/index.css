@@ -3,8 +3,8 @@
 
 :root {
   font-family: 'Nunito', sans-serif;
-  color: #35245f;
-  background: #faf8ff;
+  color: #41634d;
+  background: #f7fcf8;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -26,7 +26,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: 'Nunito', sans-serif;
-  background: #faf8ff;
+  background: #f7fcf8;
 }
 
 #root {
