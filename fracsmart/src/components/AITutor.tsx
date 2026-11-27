@@ -48,9 +48,10 @@ export default function AITutor() {
     setThinking(true)
     const controller = new AbortController()
     aborter.current = controller
+    const requestTimer = window.setTimeout(() => { controller.abort(); setError('Server AI terlalu lama merespons. Coba lagi nanti.') }, 80000)
     let full = ''
     try {
-      const response = await fetch(`${(import.meta.env.VITE_AI_API_URL || 'http://localhost:3001').replace(/\/$/, '')}/api/ai`, {
+      const response = await fetch('https://operasi-hitung-pecahan.vercel.app/api/ai', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history.slice(-10) }), signal: controller.signal,
       })
@@ -58,26 +59,18 @@ export default function AITutor() {
         const data = await response.json().catch(() => ({}))
         throw new Error(data.error || 'AI belum dapat menjawab. Coba lagi nanti.')
       }
-      if (!response.body) throw new Error('Streaming tidak didukung browser ini.')
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder()
-      while (true) {
-        const { value, done } = await reader.read()
-        if (done) break
-        full += decoder.decode(value, { stream: true })
-        setThinking(false)
-        setReply(full)
-      }
-      full += decoder.decode()
+      full = await response.text()
+      setThinking(false)
+      setReply(full)
       if (full.trim()) setMessages([...history, { role: 'assistant', content: full }])
       else throw new Error('AI belum memberikan jawaban.')
       setReply('')
     } catch (e) {
-      if (e instanceof Error && e.name !== 'AbortError') setError(e.message)
+      if (e instanceof Error && e.name !== 'AbortError') setError(e instanceof TypeError ? 'Tidak dapat terhubung ke server AI. Periksa internet dan coba lagi.' : e.message)
       if (full.trim()) setMessages([...history, { role: 'assistant', content: full }])
       setReply('')
     } finally {
-      setBusy(false); setThinking(false); aborter.current = null
+      window.clearTimeout(requestTimer); setBusy(false); setThinking(false); aborter.current = null
     }
   }
   function stop() {
