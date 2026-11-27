@@ -23,7 +23,7 @@ app.post('/api/ai', async (req,res) => {
   if (!apiKey) return res.status(503).json({error:'API key belum dikonfigurasi.'});
   const messages = Array.isArray(req.body?.messages) ? req.body.messages.slice(-10) : [];
   if (!messages.length || messages.some(m => !m || !['user','assistant'].includes(m.role) || typeof m.content !== 'string' || !m.content.trim() || m.content.length > 1000)) return res.status(400).json({error:'Pesan tidak valid. Maksimal 1.000 karakter per pesan.'});
-  const candidates = [...new Set([model, 'gemini-3.8-flash','gemini-3.1-flash-lite','gemini-3.5-flash-lite'])].slice(0,4);
+  const candidates = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'openrouter/free'];
   const client = new AbortController();
   res.on('close', () => {if (!res.writableEnded) client.abort();});
   let lastStatus = 503;
@@ -33,7 +33,7 @@ app.post('/api/ai', async (req,res) => {
     try {
       const upstream = await fetch(`${baseUrl}/chat/completions`, {
         method:'POST', headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},
-        signal:AbortSignal.any([client.signal,AbortSignal.timeout(Math.min(20000, Math.max(1,deadline-Date.now())))]),
+        signal:AbortSignal.any([client.signal,AbortSignal.timeout(Math.min(45000, Math.max(1,deadline-Date.now())))]),
         body:JSON.stringify({model:candidate, messages:[{role:'system',content:RMT_SYSTEM_PROMPT},...messages]})
       });
       lastStatus = upstream.status;
