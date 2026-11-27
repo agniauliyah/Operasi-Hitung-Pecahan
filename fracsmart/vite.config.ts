@@ -3,9 +3,9 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  base: process.env.VERCEL ? '/' : './',
   build: {
-    outDir: '../docs',
+    outDir: process.env.VERCEL ? 'dist' : '../docs',
     emptyOutDir: true,
   },
 })
