@@ -1,160 +1,186 @@
 
-const express = require('express')
-const cors = require('cors')
-require('dotenv').config()
+const express = require('express');
+const cors = require('cors');
+require('dotenv').config();
 
-const app = express()
-const PORT = 3001
+const { getAIConfig } = require('./ai-config');
+const { RMT_SYSTEM_PROMPT } = require('./system-prompt');
 
-// Pengaturan koneksi frontend
+const app = express();
+const PORT = Number(process.env.PORT || 3001);
+const rateBuckets = new Map();
+
+const allowedOrigins = (
+  process.env.FRONTEND_URL ||
+  'http://localhost:5173,http://localhost:5174,https://agniauliyah.github.io'
+)
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+
 app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'http://localhost:5174'
-  ]
-}))
+  origin: [...new Set([
+    ...allowedOrigins,
+    'https://localhost',
+    'http://localhost',
+    'capacitor://localhost'
+  ])]
+}));
 
-app.use(express.json())
+app.use(express.json({ limit: '32kb' }));
 
-// Halaman pemeriksaan server
-app.get('/', (req, res) => {
+function allowRequest(ip) {
+  const now = Date.now();
+
+  const recent = (rateBuckets.get(ip) || [])
+    .filter(time => now - time < 5 * 60 * 1000);
+
+  if (recent.length >= 20) {
+    rateBuckets.set(ip, recent);
+    return false;
+  }
+
+  recent.push(now);
+  rateBuckets.set(ip, recent);
+  return true;
+}
+
+app.get('/', (_req, res) => {
   res.json({
     status: 'success',
-    message: 'Server FracSmart berhasil dijalankan!'
-  })
-})
+    message: 'Server FracSmart aktif.'
+  });
+});
 
-// Pemeriksaan API Key tanpa menampilkan isinya
-app.get('/api/status', (req, res) => {
-  const apiKey = process.env.DEEPSEEK_API_KEY
+app.post('/api/ai', async (req, res) => {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
 
-  res.json({
-    server: 'aktif',
-    apiKeyAvailable: Boolean(apiKey),
-    apiKeyFormat: apiKey ? apiKey.startsWith('sk-') : false
-  })
-})
+  if (!allowRequest(ip)) {
+    return res.status(429).json({
+      error: 'Server AI sedang ramai. Coba lagi beberapa menit.'
+    });
+  }
 
-// AI Tutor FracSmart
-app.post('/api/chat', async (req, res) => {
-  console.log('\n--- PERMINTAAN AI TUTOR ---')
+  const { apiKey, baseUrl, model } = getAIConfig();
+
+  if (!apiKey) {
+    return res.status(503).json({
+      error: 'API Key belum dikonfigurasi.'
+    });
+  }
+
+  const messages = Array.isArray(req.body?.messages)
+    ? req.body.messages.slice(-10)
+    : [];
+
+  if (!messages.length || messages.some(m =>
+    !m ||
+    !['user', 'assistant'].includes(m.role) ||
+    typeof m.content !== 'string' ||
+    !m.content.trim() ||
+    m.content.length > 1000
+  )) {
+    return res.status(400).json({
+      error: 'Pesan tidak valid. Maksimal 1.000 karakter per pesan.'
+    });
+  }
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 90000);
+
+  res.on('close', () => {
+    if (!res.writableEnded) controller.abort();
+  });
 
   try {
-    const { message } = req.body
-
-    console.log('Pertanyaan diterima:', Boolean(message))
-
-    if (!message || !message.trim()) {
-      return res.status(400).json({
-        error: 'Pertanyaan tidak boleh kosong.'
-      })
-    }
-
-    const apiKey = process.env.DEEPSEEK_API_KEY
-
-    console.log('API Key tersedia:', Boolean(apiKey))
-    console.log('Format API Key benar:', apiKey?.startsWith('sk-') || false)
-
-    if (!apiKey || !apiKey.startsWith('sk-')) {
-      return res.status(500).json({
-        error: 'API Key belum tersedia atau formatnya tidak sesuai. Periksa file server/.env.'
-      })
-    }
-
-    console.log('Menghubungi DeepSeek...')
-
-    const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), 60000)
-
-    let response
-
-    try {
-      response = await fetch('https://api.deepseek.com/chat/completions', {
+    const upstream = await fetch(
+      `${baseUrl.replace(/\/+$/, '')}/chat/completions`,
+      {
         method: 'POST',
         signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
+          Authorization: `Bearer ${apiKey}`
         },
         body: JSON.stringify({
-          model: 'deepseek-chat',
+          model: model,
           messages: [
             {
               role: 'system',
-              content: `
-Kamu adalah AI Tutor FracSmart, pendamping belajar matematika
-yang berfokus pada operasi hitung pecahan.
-
-Gunakan pendekatan Rigorous Mathematical Thinking (RMT):
-1. Bantu siswa mengenali informasi dalam soal.
-2. Ajak siswa memahami konsep dan menemukan pola.
-3. Berikan penjelasan matematis secara bertahap.
-4. Jelaskan alasan di balik setiap langkah.
-5. Ajak siswa memeriksa dan merefleksikan jawabannya.
-
-Gunakan bahasa Indonesia sederhana, ramah, dan mudah dipahami.
-Jangan hanya memberikan hasil akhir.
-
-Jika pertanyaan di luar operasi hitung pecahan, jelaskan dengan
-sopan bahwa FracSmart berfokus pada pembelajaran operasi pecahan.
-              `
+              content: RMT_SYSTEM_PROMPT
             },
-            {
-              role: 'user',
-              content: message.trim()
-            }
-          ],
-          temperature: 0.7,
-          max_tokens: 1200
+            ...messages
+          ]
         })
-      })
-    } finally {
-      clearTimeout(timeout)
-    }
+      }
+    );
 
-    const data = await response.json()
+    if (!upstream.ok) {
+      const detail = await upstream.text();
 
-    console.log('Status respons DeepSeek:', response.status)
+      console.error(
+        'Upstream AI error:',
+        upstream.status,
+        detail.replaceAll(apiKey, '[REDACTED]').slice(0, 1000)
+      );
 
-    if (!response.ok) {
-      console.log('DeepSeek menolak permintaan.')
+      if (upstream.status === 401 ||
+          upstream.status === 403) {
+        return res.status(502).json({
+          error: 'Kunci AI ditolak. Periksa API Key.'
+        });
+      }
 
-      return res.status(response.status).json({
-        error: data.error?.message || 'Permintaan ke DeepSeek gagal.'
-      })
-    }
+      if (upstream.status === 429) {
+        return res.status(429).json({
+          error: 'Kuota AI tercapai. Silakan coba lagi nanti.'
+        });
+      }
 
-    const reply = data.choices?.[0]?.message?.content
-
-    if (!reply) {
       return res.status(502).json({
-        error: 'DeepSeek tidak memberikan jawaban. Silakan coba lagi.'
-      })
+        error: 'AI belum dapat menjawab. Silakan coba lagi.'
+      });
     }
 
-    console.log('Jawaban AI berhasil diterima.')
+    const data = await upstream.json();
 
-    return res.json({ reply })
+    const answer = data.choices?.[0]?.message?.content;
+
+    if (typeof answer !== 'string' || !answer.trim()) {
+      return res.status(502).json({
+        error: 'AI tidak menghasilkan jawaban.'
+      });
+    }
+
+    console.log('Gemini berhasil memberikan jawaban.');
+
+    res.status(200);
+    res.setHeader(
+      'Content-Type',
+      'text/plain; charset=utf-8'
+    );
+
+    return res.send(answer);
 
   } catch (error) {
-    console.error('Kesalahan AI Tutor:', error.name)
+    console.error('AI proxy error:', error.message);
 
-    if (error.name === 'AbortError') {
-      return res.status(504).json({
-        error: 'Koneksi ke DeepSeek terlalu lama. Silakan coba lagi.'
-      })
+    if (!res.headersSent && !res.destroyed) {
+      return res.status(
+        error.name === 'AbortError' ? 504 : 500
+      ).json({
+        error: 'Terjadi kendala pada layanan AI.'
+      });
     }
 
-    return res.status(500).json({
-      error: 'Terjadi kesalahan pada server. Periksa koneksi internet dan terminal.'
-    })
+  } finally {
+    clearTimeout(timeout);
   }
-})
+});
 
-// Menjalankan server
 app.listen(PORT, () => {
-  console.log('================================')
-  console.log('FRACSMART SERVER')
-  console.log(`Server aktif: http://localhost:${PORT}`)
-  console.log('================================')
-})
+  console.log(`FracSmart server aktif di port ${PORT}`);
+});

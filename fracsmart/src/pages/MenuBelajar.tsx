@@ -1,6 +1,5 @@
 
 import { Link } from 'react-router-dom'
-import AITutor from '../components/AITutor'
 
 function MenuBelajar() {
   return (
@@ -186,17 +185,18 @@ function MenuBelajar() {
           </p>
           <strong>Mulai Latihan →</strong>
         </Link>
+
+        <Link to="/tanya-ai" className="menu-card">
+          <span>🤖</span>
+          <h2>Tanya AI</h2>
+          <p>
+            Diskusikan konsep pecahan dan pahami
+            langkah penyelesaian bersama AI Tutor.
+          </p>
+          <strong>Mulai Bertanya →</strong>
+        </Link>
       </section>
 
-      <section className="ai-menu-heading">
-        <h1>Belajar Bersama AI Tutor 🤖</h1>
-        <p>
-          Tanyakan hal yang belum kamu pahami
-          dan temukan jawabannya bersama AI.
-        </p>
-      </section>
-
-      <AITutor />
     </div>
   )
 }

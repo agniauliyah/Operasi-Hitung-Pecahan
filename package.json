@@ -1,0 +1,35 @@
+{
+  "name": "operasi-hitung-pecahan",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "go": "node scripts/go.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agniauliyah/Operasi-Hitung-Pecahan.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/agniauliyah/Operasi-Hitung-Pecahan/issues"
+  },
+  "homepage": "https://github.com/agniauliyah/Operasi-Hitung-Pecahan#readme",
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}
