@@ -102,3 +102,629 @@
     font-size: 32px;
   }
 }
+
+
+/* HALAMAN PEMBUKA FRACSMART */
+
+.nama-page {
+  position: relative;
+  min-height: 90vh;
+  padding: 35px 20px 60px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg, #edf7ef, #fff5f8, #f6faf5
+  );
+}
+
+.nama-page > *:not(.nama-decoration) {
+  position: relative;
+  z-index: 1;
+}
+
+.nama-brand {
+  font-size: 30px;
+  font-weight: 900;
+  color: #477d57;
+  margin-bottom: 25px;
+}
+
+.nama-hero {
+  text-align: center;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.nama-eyebrow {
+  color: #cc86a4;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.nama-hero h1 {
+  font-size: clamp(28px, 5vw, 46px);
+  color: #416d50;
+  margin: 15px 0;
+}
+
+.nama-hero p {
+  color: #718e7b;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.fraction-illustration {
+  position: relative;
+  width: 145px;
+  height: 145px;
+  margin: 0 auto 25px;
+  display: grid;
+  place-items: center;
+  background: #e0eee2;
+  border-radius: 50%;
+}
+
+.fraction-circle {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #9dc9a8 0deg 180deg,
+    #ffffff 180deg 270deg,
+    #e9b2c9 270deg 360deg
+  );
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 20px #789b8040;
+}
+
+.fraction-symbol {
+  position: absolute;
+  right: -15px;
+  top: 10px;
+  font-size: 30px;
+  font-weight: 900;
+  color: #588465;
+  background: white;
+  padding: 8px 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px #789b8020;
+}
+
+.nama-card {
+  width: min(100%, 430px);
+  padding: 35px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #dfebe1;
+  border-radius: 28px;
+  box-shadow: 0 15px 45px #557e601a;
+}
+
+.nama-card h2 {
+  font-size: 26px;
+  color: #477d57;
+  margin: 0 0 10px;
+}
+
+.nama-card p {
+  font-size: 14px;
+  color: #84988a;
+  margin-bottom: 25px;
+}
+
+.nama-card label {
+  display: block;
+  color: #477d57;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.nama-card input {
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 2px solid #dcebe0;
+  border-radius: 14px;
+  background: #f9fcf9;
+  color: #416d50;
+  font: inherit;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.nama-card input:focus {
+  border-color: #8cbd9b;
+  box-shadow: 0 0 0 4px #e4f1e7;
+}
+
+.nama-card button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(
+    110deg, #598b69, #b77d99
+  );
+  color: white;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.nama-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #789b8040;
+}
+
+.nama-features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.nama-features span {
+  background: #ffffffaa;
+  border: 1px solid #dfece2;
+  padding: 10px 16px;
+  border-radius: 30px;
+  color: #578566;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nama-decoration {
+  position: absolute;
+  font-size: 130px;
+  font-weight: 900;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.decor-one {
+  top: 15%;
+  left: 8%;
+  color: #679d77;
+  transform: rotate(-15deg);
+}
+
+.decor-two {
+  right: 8%;
+  top: 35%;
+  color: #d98eac;
+  transform: rotate(15deg);
+}
+
+.decor-three {
+  bottom: 5%;
+  left: 15%;
+  color: #679d77;
+}
+
+@media (max-width: 600px) {
+  .nama-page {
+    padding: 25px 16px 40px;
+  }
+
+  .nama-card {
+    padding: 25px;
+  }
+
+  .nama-hero p {
+    font-size: 14px;
+  }
+
+  .nama-decoration {
+    font-size: 75
+  }
+}
+
+
+/* DASHBOARD FRACSMART */
+
+.fs-home {
+  min-height: 100vh;
+  background: #f5f9f5;
+  color: #416d50;
+  padding-bottom: 45px;
+}
+
+.fs-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: white;
+  border-bottom: 1px solid #e2ece4;
+}
+
+.fs-navbar h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  color: #477d57;
+}
+
+.fs-profile {
+  background: #e9f3eb;
+  color: #527d60;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fs-hero {
+  width: 86%;
+  max-width: 1250px;
+  box-sizing: border-box;
+  margin: 45px auto;
+  padding: 55px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(125deg, #e1f0e4, #f9eaf0);
+  border: 1px solid #e0eae1;
+  border-radius: 35px;
+}
+
+.fs-badge {
+  display: inline-block;
+  background: #ffffffb0;
+  color: #568665;
+  padding: 10px 16px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.fs-hero-content h1 {
+  font-size: 25px;
+  color: #568665;
+  margin: 24px 0 10px;
+}
+
+.fs-hero-content h2 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.15;
+  color: #376747;
+  margin: 0 0 20px;
+}
+
+.fs-hero-content p {
+  color: #64816d;
+  line-height: 1.9;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.fs-button {
+  display: inline-block;
+  padding: 15px 26px;
+  background: #487d59;
+  color: white;
+  border-radius: 15px;
+  text-decoration: none;
+  font-weight: 800;
+  transition: 0.3s;
+}
+
+.fs-button:hover {
+  transform: translateY(-4px);
+  background: #376747;
+  box-shadow: 0 10px 25px #477d5730;
+}
+
+.fs-visual {
+  padding: 40px 20px;
+  background: #ffffffb0;
+  border: 1px solid white;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 15px 35px #64816d12;
+}
+
+.fs-visual-label {
+  color: #bd7d98;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.fs-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 35px 0;
+}
+
+.fs-fraction-item {
+  text-align: center;
+}
+
+.fs-fraction-item strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 24px;
+}
+
+.fs-pie {
+  width: clamp(45px, 7vw, 95px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 5px 15px #64816d25;
+}
+
+.fs-half {
+  background: conic-gradient(
+    #8fbc9b 0% 50%, #edf3ed 50% 100%
+  );
+}
+
+.fs-quarter {
+  background: conic-gradient(
+    #e5a7bf 0% 25%, #edf3ed 25% 100%
+  );
+}
+
+.fs-result {
+  background: conic-gradient(
+    #8fbc9b 0% 50%,
+    #e5a7bf 50% 75%,
+    #edf3ed 75% 100%
+  );
+}
+
+.fs-equation b {
+  font-size: 24px;
+  color: #72967e;
+}
+
+.fs-visual p {
+  color: #849b89;
+  font-size: 13px;
+}
+
+.fs-learning {
+  width: 86%;
+  max-width: 1250px;
+  margin: 65px auto;
+}
+
+.fs-section-label {
+  color: #cc88a5;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+.fs-learning > h2 {
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.fs-learning > p {
+  color: #819488;
+  margin-bottom: 28px;
+}
+
+.fs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.fs-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  color: #416d50;
+  border: 1px solid #e1ebe3;
+  border-radius: 24px;
+  padding: 25px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px #477d570b;
+  transition: 0.3s ease;
+}
+
+.fs-card:hover {
+  transform: translateY(-8px);
+  border-color: #d5aac0;
+  box-shadow: 0 15px 30px #477d571a;
+}
+
+.fs-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  font-size: 32px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.fs-icon.green {
+  background: #e2f0e4;
+}
+
+.fs-icon.yellow {
+  background: #fff2d9;
+}
+
+.fs-icon.pink {
+  background: #fae5ee;
+}
+
+.fs-icon.purple {
+  background: #eee8fa;
+}
+
+.fs-card h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.fs-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #84988a;
+  margin-bottom: 25px;
+  flex: 1;
+}
+
+.fs-card strong {
+  font-size: 13px;
+  color: #568b67;
+}
+
+.fs-ai-banner {
+  width: 86%;
+  max-width: 1250px;
+  box-sizing: border-box;
+  margin: 30px auto;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: #f6e7ee;
+  border-radius: 25px;
+}
+
+.fs-ai-banner > span {
+  font-size: 45px;
+}
+
+.fs-ai-banner div {
+  flex: 1;
+}
+
+.fs-ai-banner h3 {
+  margin: 0 0 10px;
+  color: #95647b;
+}
+
+.fs-ai-banner p {
+  color: #a17d8f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fs-ai-banner a {
+  background: #ac738f;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+@media (max-width: 1000px) {
+  .fs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fs-hero {
+    grid-template-columns: 1fr;
+    padding: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fs-navbar {
+    padding: 18px 5%;
+  }
+
+  .fs-navbar h2 {
+    font-size: 21px;
+  }
+
+  .fs-profile {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  .fs-hero {
+    width: 92%;
+    margin: 22px auto;
+    padding: 25px;
+    border-radius: 25px;
+    gap: 25px;
+  }
+
+  .fs-hero-content h1 {
+    font-size: 21px;
+  }
+
+  .fs-hero-content p {
+    font-size: 14px;
+  }
+
+  .fs-visual {
+    padding: 25px 10px;
+  }
+
+  .fs-equation {
+    gap: 8px;
+  }
+
+  .fs-learning {
+    width: 92%;
+    margin: 35px auto;
+  }
+
+  .fs-learning > h2 {
+    font-size: 25px;
+  }
+
+  .fs-grid {
+    gap: 12px;
+  }
+
+  .fs-card {
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .fs-card h3 {
+    font-size: 16px;
+  }
+
+  .fs-card p {
+    font-size: 12px;
+  }
+
+  .fs-ai-banner {
+    width: 92%;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+  }
+}
+
+/* FOOTER LEBIH RINGKAS */
+
+footer {
+  padding: 25px 20px !important;
+}
+
+footer p {
+  margin: 5px 0 !important;
+  font-size: 13px !important;
+  line-height: 1.6;
+}
+
+footer .footer-copyright {
+  margin-top: 15px !important;
+  font-size: 12px !important;
+}
