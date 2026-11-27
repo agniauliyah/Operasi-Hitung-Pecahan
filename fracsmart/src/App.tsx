@@ -1,5 +1,4 @@
-import { Capacitor } from '@capacitor/core'
-import { BrowserRouter, HashRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import Nama from './pages/Nama'
 import Home from './pages/Home'
 import MenuBelajar from './pages/MenuBelajar'
@@ -11,10 +10,8 @@ import Footer from './Footer'
 import './App.css'
 
 function App() {
-  const isNative = Capacitor.isNativePlatform()
-  const Router = isNative ? HashRouter : BrowserRouter
   return (
-    <Router basename={isNative ? '/' : '/Operasi-Hitung-Pecahan'}>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<Nama />} />
         <Route path="/home" element={<Home />} />
@@ -25,7 +22,7 @@ function App() {
         <Route path="/tanya-ai" element={<TanyaAI />} />
       </Routes>
       <Footer />
-    </Router>
+    </HashRouter>
   )
 }
 
