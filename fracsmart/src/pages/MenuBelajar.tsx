@@ -55,17 +55,17 @@ function MenuBelajar() {
         }
 
         .menu-grid {
-          width: 88%;
-          max-width: 1100px;
+          width: 92%;
+          max-width: 1400px;
           margin: 20px auto;
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 22px;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 18px;
         }
 
         .menu-card {
           display: block;
-          padding: 30px 25px;
+          padding: 30px 22px;
           background: white;
           border: 2px solid #e5f0e7;
           border-radius: 25px;
@@ -87,7 +87,7 @@ function MenuBelajar() {
 
         .menu-card h2 {
           color: #568363;
-          font-size: 21px;
+          font-size: 19px;
           margin: 18px 0 12px;
         }
 
@@ -101,28 +101,6 @@ function MenuBelajar() {
           display: inline-block;
           margin-top: 15px;
           color: #d18ca8;
-        }
-
-        .ai-menu-heading {
-          text-align: center;
-          margin: 65px 20px 15px;
-          color: #568363;
-        }
-
-        .ai-menu-heading h1 {
-          font-size: clamp(25px, 4vw, 36px);
-        }
-
-        .ai-menu-heading p {
-          color: #879c8b;
-          margin-top: 10px;
-          line-height: 1.7;
-        }
-
-        @media(max-width: 800px) {
-          .menu-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
         }
 
         @media(max-width: 550px) {
@@ -195,8 +173,18 @@ function MenuBelajar() {
           </p>
           <strong>Mulai Bertanya →</strong>
         </Link>
-      </section>
 
+        <Link to="/pretest" className="menu-card">
+          <span>📝</span>
+          <h2>Prauji Mathematical Literacy</h2>
+          <p>
+            Kerjakan tes awal untuk mengetahui
+            kemampuan literasi matematis sebelum
+            mengikuti pembelajaran.
+          </p>
+          <strong>Mulai Prauji →</strong>
+        </Link>
+      </section>
     </div>
   )
 }

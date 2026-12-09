@@ -1,3 +1,4 @@
+
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import Nama from './pages/Nama'
 import Home from './pages/Home'
@@ -6,6 +7,7 @@ import Materi from './pages/Materi'
 import Contoh from './pages/Contoh'
 import Latihan from './pages/Latihan'
 import TanyaAI from './pages/TanyaAI'
+import Pretest from './Pretest'
 import Footer from './Footer'
 import './App.css'
 
@@ -20,6 +22,7 @@ function App() {
         <Route path="/contoh" element={<Contoh />} />
         <Route path="/latihan" element={<Latihan />} />
         <Route path="/tanya-ai" element={<TanyaAI />} />
+        <Route path="/pretest" element={<Pretest />} />
       </Routes>
       <Footer />
     </HashRouter>
